@@ -1,47 +1,70 @@
-# Invoke_QRCodeNode
+# Invoke QR Code Node
 
 # QR Code Node
 
-Welcome to the QR Code Node collection for InvokeAI.
+A Custom Node Pack for InvokeAI 7.x that generates a QR code image inside a single node.
 
-With this node, you can encode a simple QR code easily within a single node.
+## Requirements
+
+- InvokeAI 7.x
+- The `qrcode` Python package with PIL support (`qrcode[pil]`).
 
 ## Installation
 
-Drag the qrcode.py into your InvokeAI invocations folder (Currently located in your `/.venv/Lib/site-packages/invokeai/app/invocations` folder)
+This repository **is** the node pack: the root `__init__.py` registers the node and the rest of the files live next to it.
 
-Open the developer console menu on launching Invoke's script, and run `pip install qrcode` to get dependencies installed.
+### Option A — Custom Node Manager (recommended)
+
+In InvokeAI open the **Nodes** tab and install the pack from its Git URL. After the pack is cloned, install its dependencies manually into the same Python environment that runs InvokeAI:
+
+```bash
+pip install -r requirements.txt
+```
+
+Then restart InvokeAI.
+
+### Option B — Manual copy
+
+Clone or copy this folder into the InvokeAI `nodes` directory (its path is shown in the Nodes tab, typically `<invokeai_root>/nodes`), install the dependency, and restart:
+
+```bash
+pip install -r requirements.txt
+```
+
+The folder must keep its root `__init__.py`; without it the pack is not loaded.
 
 ## Generate QR Code
 
 Inputs
 
-    Data: The text or URL you want to encode into a QR code.
+    data: The text or URL to encode into the QR code.
 
-    Error Correction: The level of error correction ("L", "M", "Q", "H").
+    error_correction: Error correction level, one of "L", "M", "Q", "H". "H" recovers the most damage at the cost of a denser code.
 
-    Box Size: The size of each box in the QR code grid.
+    box_size: Size of each QR module in pixels.
 
-    Border: The thickness of the border.
+    border: Thickness of the quiet-zone border, in modules.
 
-    Fill Color: The color of the QR code itself.
+    fill_color: Color of the QR code modules.
 
-    Background Color: The background color of the QR code.
+    back_color: Background color of the QR code.
+
+The node supports the standard board and metadata outputs (`WithBoard`, `WithMetadata`), so the generated image can be sent to a board and carries workflow metadata automatically.
 
 How It Works
 
-Simply input the URL or Data you want to convert into a QR code, tweak the settings as you like, and let the node generate a high-quality QR code for you. Once created, the QR code can be integrated into your graph and processed further or saved directly to your gallery.
+Enter the URL or data you want to encode, tweak the options, and run the node. It outputs an image that can be routed to a board, saved to the gallery, or fed into other nodes.
 
-You will probably want to use this with a ControlNet that can ingest a QR code, like `DionTimmer/controlnet_qrcode` 
+You will probably want to combine it with a ControlNet that ingests a QR code, such as `DionTimmer/controlnet_qrcode`, to render a stylized QR image.
 
-Notes
+## Migrating from the pre-4.x node
 
-    The Fill Color and Background Color fields accept RGB tuples for customization.
+This version targets InvokeAI 7.x and uses the current invocation API (`invokeai.invocation_api`), the `context.images.save(...)` image service, and a proper node-pack layout. The input field was renamed from `Data` to `data`; workflows created with the old node need their inputs re-wired after upgrading.
 
-Special Thanks
+## Special Thanks
 
-    The Open-Source Community (especially lincolnloop/python-qrcode) for providing the QR code library this node relies upon.
+The Open-Source community, especially [lincolnloop/python-qrcode](https://github.com/lincolnloop/python-qrcode), for the QR code library this node relies on.
 
-Recommended Palette
+## Recommended Palette
 
-For best results, high-contrast palettes are recommended. For example, black on white, white on black, etc.
+For best results use high-contrast palettes, for example black on white or white on black.
